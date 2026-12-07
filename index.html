@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Freiheit für Imaan und Hadi – online unterschreiben</title>
+<meta name="description" content="Unterschriftenliste an den Premierminister von Pakistan: Freilassung der Menschenrechtsanwälte Imaan Mazari-Hazir und Hadi Ali Chattha. Online unterschreiben – die Listen werden ausgedruckt und per Post verschickt.">
+<meta property="og:title" content="Freiheit für Imaan und Hadi – jetzt unterschreiben">
+<meta property="og:description" content="Zwei Menschenrechtsanwälte in Pakistan in Haft. Unterschreib den Appell an den Premierminister – in 1 Minute, auf dem Handy.">
+<link rel="stylesheet" href="style.css?v=3">
+<script src="config.js?v=1"></script>
+</head>
+<body>
+<header class="top"><div class="wrap bar">
+  <span id="org"></span>
+  <div class="langs" role="group" aria-label="Sprache">
+    <button data-l="de">DE</button><button data-l="en">EN</button><button data-l="ur" lang="ur">اردو</button><button data-l="hi" lang="hi">हिंदी</button><button data-l="uk">UA</button><button data-l="ru">RU</button>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="kicker" data-t="kicker"></div>
+    <h1 data-t="title"></h1>
+    <p class="lead" data-t="lead"></p>
+    <div class="counter"><b id="count">–</b> <span data-t="signed"></span></div>
+    <div id="testmode" class="testmode" hidden data-t="testmode"></div>
+  </section>
+
+  <section class="card">
+    <h2 data-t="appealH"></h2>
+    <div class="appeal" dir="ltr">
+      <p>Sehr geehrter Herr Premierminister,</p>
+      <p>ich fordere Sie auf, <b>Imaan Mazari-Hazir</b> und <b>Hadi Ali Chattha</b> sofort und bedingungslos freizulassen, ihre Verurteilungen aufzuheben und alle Anklagen gegen sie fallen zu lassen.</p>
+      <p class="small" id="appealTr" style="font-family:system-ui;margin-top:.6em" data-t="appealTr"></p>
+    </div>
+    <details style="margin-top:14px">
+      <summary data-t="whyH"></summary>
+      <ul class="facts">
+        <li data-t="f1"></li><li data-t="f2"></li><li data-t="f3"></li><li data-t="f4"></li>
+      </ul>
+    </details>
+  </section>
+
+  <section class="card" id="formCard">
+    <h2 data-t="formH"></h2>
+    <form id="f" novalidate autocomplete="on">
+      <div class="grid">
+        <div class="field"><label for="first" data-t="first"></label><input id="first" type="text" required maxlength="60" autocomplete="given-name"></div>
+        <div class="field"><label for="last" data-t="last"></label><input id="last" type="text" required maxlength="60" autocomplete="family-name"></div>
+        <div class="field"><label for="city" data-t="city"></label><input id="city" type="text" maxlength="60" autocomplete="address-level2"></div>
+        <div class="field"><label for="country" data-t="country"></label><input id="country" type="text" required maxlength="60" list="countries" autocomplete="country-name"></div>
+      </div>
+      <datalist id="countries"><option>Deutschland</option><option>Ukraine</option><option>Österreich</option><option>Schweiz</option><option>Niederlande</option><option>Belgien</option><option>Polen</option><option>Frankreich</option><option>Italien</option><option>Spanien</option><option>Türkei</option><option>Kasachstan</option><option>Moldau</option><option>Georgien</option></datalist>
+      <div class="field">
+        <label for="email" data-t="email"></label><input id="email" type="email" maxlength="120" autocomplete="email">
+        <div class="hint" data-t="emailHint"></div>
+      </div>
+
+      <div class="field">
+        <label data-t="sig"></label>
+        <div class="sigbox" id="sigbox"><canvas id="pad" aria-label="Unterschriftsfeld"></canvas><div class="base"></div><div class="ph" id="ph" data-t="sigPh"></div></div>
+        <div class="sigtools"><span data-t="sigHint"></span><button type="button" class="link" id="clear" data-t="clear"></button></div>
+      </div>
+
+      <div class="hp" aria-hidden="true"><label>Website<input id="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+
+      <div class="consent">
+        <input type="checkbox" id="consent" required>
+        <label for="consent" style="font-weight:400;margin:0">
+          <span id="consentDe" dir="ltr" lang="de" style="display:block"></span>
+          <span class="tr" id="consentTr" style="display:block"></span>
+        </label>
+      </div>
+
+      <button class="btn" id="submit" type="submit" data-t="submit"></button>
+      <div class="err" id="err" role="alert"></div>
+    </form>
+  </section>
+
+  <section class="card done" id="doneCard" hidden>
+    <div class="tick">✓</div>
+    <h2 data-t="thanksH"></h2>
+    <p data-t="thanksP"></p>
+    <div class="receipt" id="receipt"></div>
+    <div class="share noprint">
+      <button class="btn ghost" id="printBtn" data-t="saveReceipt"></button>
+      <button class="btn" id="shareBtn" data-t="share"></button>
+    </div>
+  </section>
+
+  <section class="card noprint">
+    <details>
+      <summary data-t="privH"></summary>
+      <div class="small" id="privacy" dir="ltr" lang="de"></div>
+    </details>
+    <details>
+      <summary data-t="howH"></summary>
+      <p class="small" data-t="howP"></p>
+    </details>
+    <p class="small" style="margin-bottom:0"><span data-t="alt"></span> <a id="amnestyLink" target="_blank" rel="noopener" data-t="altLink"></a></p>
+  </section>
+</main>
+
+<footer class="wrap">
+  <div id="foot"></div>
+  <div data-t="notAmnesty" style="margin-top:6px"></div>
+</footer>
+
+<script>
+const P = window.PETITION;
+const fmtDate = s => { const [y,m,d] = s.split('-'); return d+'.'+m+'.'+y; };
+const CONSENT_DE = `Ich unterzeichne den Appell an den Premierminister von Pakistan zur Freilassung von Imaan Mazari-Hazir und Hadi Ali Chattha. Ich willige ausdrücklich ein, dass ${P.ORGANIZER} meinen Namen, Ort, mein Land und meine Unterschrift speichert und auf einer Unterschriftenliste per Post an den Premierminister von Pakistan (Islamabad) übermittelt. Mir ist bewusst, dass Pakistan kein dem EU-Recht gleichwertiges Datenschutzniveau bietet und meine Unterschrift Rückschlüsse auf meine politische Haltung zulässt (Art. 9 Abs. 2 lit. a, Art. 49 Abs. 1 lit. a DSGVO). Die Einwilligung ist freiwillig und bis zum Versand widerrufbar.`;
+
+const T = {
+de:{kicker:'Briefmarathon 2026 · Pakistan',title:'Freiheit für Imaan und Hadi',
+ lead:'Zwei Menschenrechtsanwälte sitzen in Pakistan in Haft, weil sie sich für andere eingesetzt haben. Unterschreib hier online – wir drucken die Liste aus und schicken sie per Post an den Premierminister.',
+ signed:'Unterschriften',appealH:'Der Appell',appealTr:'',
+ whyH:'Worum geht es?',
+ f1:'Imaan Mazari-Hazir und Hadi Ali Chattha sind ein Ehepaar und Menschenrechtsanwälte. Sie vertreten Opfer von Verschwindenlassen, Blasphemievorwürfen und Diskriminierung – oft kostenlos.',
+ f2:'Am 24. Januar 2026 wurden sie wegen Social-Media-Beiträgen zu 10 bis 17 Jahren Haft verurteilt.',
+ f3:'Nach Aussetzung der Strafe im September wurden sie sofort wieder festgenommen; am 29. Oktober 2026 folgten je 10 Jahre in einem Verfahren vor einem Anti-Terror-Gericht – ohne faires Verfahren.',
+ f4:'Beide haben in der Haft gesundheitliche Probleme und keinen ausreichenden Zugang zu medizinischer Versorgung.',
+ formH:'Jetzt unterschreiben',first:'Vorname *',last:'Nachname *',city:'Ort',country:'Land *',
+ email:'E-Mail (freiwillig)',emailHint:'Nur für Rückfragen und einen möglichen Widerruf. Kommt nicht auf die Liste.',
+ sig:'Unterschrift *',sigPh:'Hier mit Finger oder Maus unterschreiben',sigHint:'Wie auf Papier unterschreiben.',clear:'Löschen',
+ consentTr:'',submit:'Unterschreiben',
+ eMissing:'Bitte Vorname, Nachname und Land ausfüllen.',eSig:'Bitte unterschreib im Feld oben.',eConsent:'Bitte die Einwilligung bestätigen.',
+ eDup:'Mit diesem Namen wurde bereits unterschrieben. Danke!',eNet:'Senden fehlgeschlagen. Bitte Internetverbindung prüfen und erneut versuchen.',eClosed:'Die Sammlung ist beendet. Du kannst weiterhin online bei Amnesty unterschreiben (Link unten).',
+ sending:'Wird gesendet …',thanksH:'Danke für deine Unterschrift!',
+ thanksP:'Deine Unterschrift ist gespeichert und kommt auf die Liste, die per Post nach Islamabad geht. Hier deine Bestätigung:',
+ rId:'Unterschriften-ID',rTime:'Zeitpunkt',rName:'Name',rCountry:'Ort, Land',rHash:'Prüfsumme (SHA-256)',rSig:'Unterschrift',
+ saveReceipt:'Bestätigung speichern / drucken',share:'Link teilen',copied:'Link kopiert',
+ shareText:'Freiheit für Imaan und Hadi – unterschreib den Appell an den Premierminister von Pakistan:',
+ privH:'Datenschutz',howH:'Wie wird die Unterschrift verwendet?',
+ howP:'Jede Unterschrift wird mit Zeitpunkt, ID und Prüfsumme gespeichert. Zum Versand werden die Unterschriften auf Listen mit je 15 Zeilen gedruckt – Name, Land und deine gezeichnete Unterschrift – und per Post an den Premierminister von Pakistan geschickt. Ein Prüfprotokoll mit allen IDs und Prüfsummen bleibt beim Sammler.',
+ alt:'Lieber direkt bei Amnesty unterschreiben?',altLink:'Zur offiziellen Online-Petition',
+ notAmnesty:'Diese Seite ist eine private Unterschriftensammlung im Rahmen des Briefmarathons und keine Seite von Amnesty International.',
+ testmode:'Testmodus: Noch kein Server verbunden – Unterschriften werden nur in diesem Browser gespeichert.'},
+en:{kicker:'Write for Rights 2026 · Pakistan',title:'Free Imaan and Hadi',
+ lead:'Two human rights lawyers are in prison in Pakistan for standing up for others. Sign here online – we print the list and post it to the Prime Minister.',
+ signed:'signatures',appealH:'The appeal',appealTr:'English: “Dear Prime Minister, I call on you to release Imaan Mazari-Hazir and Hadi Ali Chattha immediately and unconditionally, quash their convictions and drop all charges against them.”',
+ whyH:'What is this about?',
+ f1:'Imaan Mazari-Hazir and Hadi Ali Chattha are a married couple and human rights lawyers who represent victims of enforced disappearance, blasphemy accusations and discrimination – often free of charge.',
+ f2:'On 24 January 2026 they were sentenced to 10–17 years in prison over social media posts.',
+ f3:'After their sentence was suspended in September they were re-arrested at once; on 29 October 2026 an anti-terrorism court gave each of them another 10 years after an unfair trial.',
+ f4:'Both have developed health problems in detention without adequate medical care.',
+ formH:'Sign now',first:'First name *',last:'Last name *',city:'City',country:'Country *',
+ email:'E-mail (optional)',emailHint:'Only for questions or withdrawal. Not printed on the list.',
+ sig:'Signature *',sigPh:'Sign here with your finger or mouse',sigHint:'Sign as you would on paper.',clear:'Clear',
+ consentTr:'In English: I sign the appeal and expressly agree that my name, city, country and signature are stored and posted on a signature list to the Prime Minister of Pakistan. I know Pakistan does not offer EU-level data protection and that my signature reveals my political opinion. Voluntary; can be withdrawn until the list is posted.',
+ submit:'Sign',
+ eMissing:'Please fill in first name, last name and country.',eSig:'Please sign in the box above.',eConsent:'Please confirm your consent.',
+ eDup:'This name has already signed. Thank you!',eNet:'Sending failed. Please check your connection and try again.',eClosed:'Collection has ended. You can still sign Amnesty’s online petition (link below).',
+ sending:'Sending …',thanksH:'Thank you for signing!',
+ thanksP:'Your signature is saved and will be on the list posted to Islamabad. Your confirmation:',
+ rId:'Signature ID',rTime:'Time',rName:'Name',rCountry:'City, country',rHash:'Checksum (SHA-256)',rSig:'Signature',
+ saveReceipt:'Save / print confirmation',share:'Share link',copied:'Link copied',
+ shareText:'Free Imaan and Hadi – sign the appeal to Pakistan’s Prime Minister:',
+ privH:'Privacy',howH:'How is my signature used?',
+ howP:'Each signature is stored with time, ID and checksum. For posting, signatures are printed on lists of 15 rows – name, country and your drawn signature – and mailed to the Prime Minister of Pakistan. An audit log with all IDs and checksums stays with the organiser.',
+ alt:'Prefer to sign with Amnesty directly?',altLink:'Official online petition',
+ notAmnesty:'This page is a private signature collection as part of Write for Rights and is not a page of Amnesty International.',
+ testmode:'Test mode: no server connected yet – signatures are stored in this browser only.'},
+uk:{kicker:'Марафон листів 2026 · Пакистан',title:'Свободу Іман і Хаді',
+ lead:'Двоє правозахисних адвокатів у Пакистані сидять у в’язниці, бо заступалися за інших. Підпишіть онлайн – ми роздрукуємо список і надішлемо поштою прем’єр-міністру.',
+ signed:'підписів',appealH:'Звернення',appealTr:'Українською: «Шановний пане прем’єр-міністре, закликаю вас негайно й беззастережно звільнити Іман Мазарі-Хазір і Хаді Алі Чатту, скасувати їхні вироки й зняти всі обвинувачення».',
+ whyH:'Про що йдеться?',
+ f1:'Іман Мазарі-Хазір і Хаді Алі Чатта – подружжя адвокатів-правозахисників. Вони захищають жертв насильницьких зникнень, звинувачень у богохульстві та дискримінації, часто безкоштовно.',
+ f2:'24 січня 2026 року їх засудили до 10–17 років ув’язнення за дописи в соцмережах.',
+ f3:'Після відстрочки вироку у вересні їх одразу знову заарештували; 29 жовтня 2026 року антитерористичний суд дав кожному ще 10 років без справедливого розгляду.',
+ f4:'В ув’язненні в обох з’явилися проблеми зі здоров’ям, належної медичної допомоги немає.',
+ formH:'Підписати зараз',first:'Ім’я *',last:'Прізвище *',city:'Місто',country:'Країна *',
+ email:'E-mail (необов’язково)',emailHint:'Лише для запитань або відкликання. У список не потрапляє.',
+ sig:'Підпис *',sigPh:'Підпишіться тут пальцем або мишею',sigHint:'Як на папері. Ім’я краще латиницею.',clear:'Стерти',
+ consentTr:'Українською: я підписую звернення і прямо погоджуюся, що моє ім’я, місто, країна й підпис зберігаються і надсилаються поштою у списку прем’єр-міністру Пакистану. Я знаю, що Пакистан не має захисту даних на рівні ЄС і що підпис розкриває мою політичну позицію. Добровільно; можна відкликати до відправлення.',
+ submit:'Підписати',
+ eMissing:'Заповніть ім’я, прізвище та країну.',eSig:'Будь ласка, підпишіться в полі вище.',eConsent:'Підтвердіть згоду.',
+ eDup:'Це ім’я вже підписало. Дякуємо!',eNet:'Не вдалося надіслати. Перевірте інтернет і спробуйте ще раз.',eClosed:'Збір завершено. Можна підписати онлайн-петицію Amnesty (посилання нижче).',
+ sending:'Надсилаю …',thanksH:'Дякуємо за підпис!',
+ thanksP:'Ваш підпис збережено, він буде у списку, який піде поштою до Ісламабада. Ваше підтвердження:',
+ rId:'ID підпису',rTime:'Час',rName:'Ім’я',rCountry:'Місто, країна',rHash:'Контрольна сума (SHA-256)',rSig:'Підпис',
+ saveReceipt:'Зберегти / роздрукувати',share:'Поділитися',copied:'Посилання скопійовано',
+ shareText:'Свободу Іман і Хаді – підпишіть звернення до прем’єр-міністра Пакистану:',
+ privH:'Захист даних',howH:'Як використовується підпис?',
+ howP:'Кожен підпис зберігається з часом, ID і контрольною сумою. Для відправлення підписи друкуються у списки по 15 рядків – ім’я, країна і ваш намальований підпис – і надсилаються поштою прем’єр-міністру Пакистану. Протокол з усіма ID і контрольними сумами залишається в організатора.',
+ alt:'Хочете підписати напряму в Amnesty?',altLink:'Офіційна онлайн-петиція',
+ notAmnesty:'Це приватний збір підписів у межах Марафону листів, а не сторінка Amnesty International.',
+ testmode:'Тестовий режим: сервер ще не підключено – підписи зберігаються лише в цьому браузері.'},
+ru:{kicker:'Марафон писем 2026 · Пакистан',title:'Свободу Иман и Хади',
+ lead:'Двое адвокатов-правозащитников в Пакистане сидят в тюрьме за то, что заступались за других. Подпишите онлайн – мы распечатаем список и отправим почтой премьер-министру.',
+ signed:'подписей',appealH:'Обращение',appealTr:'По-русски: «Уважаемый господин премьер-министр, призываю вас немедленно и безоговорочно освободить Иман Мазари-Хазир и Хади Али Чатту, отменить их приговоры и снять все обвинения».',
+ whyH:'О чём речь?',
+ f1:'Иман Мазари-Хазир и Хади Али Чатта – супруги, адвокаты-правозащитники. Они защищают жертв насильственных исчезновений, обвинений в богохульстве и дискриминации, часто бесплатно.',
+ f2:'24 января 2026 года их приговорили к 10–17 годам заключения за посты в соцсетях.',
+ f3:'После отсрочки приговора в сентябре их сразу снова арестовали; 29 октября 2026 года антитеррористический суд дал каждому ещё по 10 лет без справедливого процесса.',
+ f4:'В заключении у обоих появились проблемы со здоровьем, нормальной медицинской помощи нет.',
+ formH:'Подписать сейчас',first:'Имя *',last:'Фамилия *',city:'Город',country:'Страна *',
+ email:'E-mail (необязательно)',emailHint:'Только для вопросов или отзыва подписи. В список не попадает.',
+ sig:'Подпись *',sigPh:'Распишитесь здесь пальцем или мышью',sigHint:'Как на бумаге. Имя лучше латиницей.',clear:'Стереть',
+ consentTr:'По-русски: я подписываю обращение и явно соглашаюсь, что моё имя, город, страна и подпись сохраняются и отправляются почтой в списке премьер-министру Пакистана. Я знаю, что в Пакистане нет защиты данных уровня ЕС и что подпись раскрывает мою политическую позицию. Добровольно; можно отозвать до отправки.',
+ submit:'Подписать',
+ eMissing:'Заполните имя, фамилию и страну.',eSig:'Пожалуйста, распишитесь в поле выше.',eConsent:'Подтвердите согласие.',
+ eDup:'Это имя уже подписало. Спасибо!',eNet:'Не удалось отправить. Проверьте интернет и попробуйте ещё раз.',eClosed:'Сбор завершён. Можно подписать онлайн-петицию Amnesty (ссылка ниже).',
+ sending:'Отправляю …',thanksH:'Спасибо за подпись!',
+ thanksP:'Ваша подпись сохранена и будет в списке, который уйдёт почтой в Исламабад. Ваше подтверждение:',
+ rId:'ID подписи',rTime:'Время',rName:'Имя',rCountry:'Город, страна',rHash:'Контрольная сумма (SHA-256)',rSig:'Подпись',
+ saveReceipt:'Сохранить / распечатать',share:'Поделиться',copied:'Ссылка скопирована',
+ shareText:'Свободу Иман и Хади – подпишите обращение к премьер-министру Пакистана:',
+ privH:'Защита данных',howH:'Как используется подпись?',
+ howP:'Каждая подпись сохраняется со временем, ID и контрольной суммой. Для отправки подписи печатаются в списки по 15 строк – имя, страна и ваша нарисованная подпись – и отправляются почтой премьер-министру Пакистана. Протокол со всеми ID и контрольными суммами остаётся у организатора.',
+ alt:'Хотите подписать напрямую у Amnesty?',altLink:'Официальная онлайн-петиция',
+ notAmnesty:'Это частный сбор подписей в рамках Марафона писем, а не страница Amnesty International.',
+ testmode:'Тестовый режим: сервер ещё не подключён – подписи сохраняются только в этом браузере.'},
+ur:{kicker:'رائٹ فار رائٹس 2026 · پاکستان',title:'ایمان اور ہادی کو رہا کرو',
+ lead:'پاکستان میں انسانی حقوق کے دو وکیل دوسروں کے حق میں آواز اٹھانے کی وجہ سے قید ہیں۔ یہاں آن لائن دستخط کریں – ہم فہرست پرنٹ کر کے ڈاک کے ذریعے وزیرِ اعظم کو بھیجیں گے۔',
+ signed:'دستخط',appealH:'اپیل',appealTr:'اردو میں: ”محترم وزیرِ اعظم، میں آپ سے مطالبہ کرتا/کرتی ہوں کہ ایمان مزاری حاضر اور ہادی علی چٹھہ کو فوری اور غیر مشروط طور پر رہا کیا جائے، ان کی سزائیں کالعدم کی جائیں اور ان کے خلاف تمام الزامات واپس لیے جائیں۔“',
+ whyH:'معاملہ کیا ہے؟',
+ f1:'ایمان مزاری حاضر اور ہادی علی چٹھہ میاں بیوی اور انسانی حقوق کے وکیل ہیں۔ وہ جبری گمشدگیوں، توہینِ مذہب کے الزامات اور امتیازی سلوک کے متاثرین کی پیروی کرتے ہیں – اکثر مفت۔',
+ f2:'24 جنوری 2026 کو انہیں سوشل میڈیا پوسٹس کی بنا پر 10 سے 17 سال قید کی سزا سنائی گئی۔',
+ f3:'ستمبر میں سزا معطل ہونے کے بعد انہیں فوراً دوبارہ گرفتار کر لیا گیا؛ 29 اکتوبر 2026 کو انسدادِ دہشت گردی کی عدالت نے غیر منصفانہ مقدمے کے بعد دونوں کو مزید 10، 10 سال سزا دی۔',
+ f4:'قید کے دوران دونوں کی صحت خراب ہوئی ہے اور انہیں مناسب طبی سہولت نہیں مل رہی۔',
+ formH:'ابھی دستخط کریں',first:'پہلا نام *',last:'خاندانی نام *',city:'شہر',country:'ملک *',
+ email:'ای میل (اختیاری)',emailHint:'صرف سوالات یا دستخط واپس لینے کے لیے۔ فہرست پر نہیں چھپے گا۔',
+ sig:'دستخط *',sigPh:'یہاں انگلی یا ماؤس سے دستخط کریں',sigHint:'کاغذ کی طرح دستخط کریں۔ نام بہتر ہے لاطینی حروف میں لکھیں۔',clear:'مٹائیں',
+ consentTr:'اردو میں: میں اس اپیل پر دستخط کرتا/کرتی ہوں اور واضح طور پر رضامندی دیتا/دیتی ہوں کہ میرا نام، شہر، ملک اور دستخط محفوظ کیے جائیں اور فہرست کی صورت میں ڈاک کے ذریعے وزیرِ اعظم پاکستان کو بھیجے جائیں۔ میں جانتا/جانتی ہوں کہ پاکستان میں ڈیٹا کا تحفظ یورپی یونین کے معیار کا نہیں اور میرے دستخط سے میری سیاسی رائے ظاہر ہوتی ہے۔ رضاکارانہ؛ فہرست بھیجے جانے تک واپس لی جا سکتی ہے۔',
+ submit:'دستخط کریں',
+ eMissing:'براہِ کرم پہلا نام، خاندانی نام اور ملک لکھیں۔',eSig:'براہِ کرم اوپر والے خانے میں دستخط کریں۔',eConsent:'براہِ کرم رضامندی کی تصدیق کریں۔',
+ eDup:'اس نام سے پہلے ہی دستخط ہو چکے ہیں۔ شکریہ!',eNet:'بھیجنا ناکام رہا۔ انٹرنیٹ چیک کر کے دوبارہ کوشش کریں۔',eClosed:'دستخطوں کی مہم ختم ہو چکی ہے۔ آپ اب بھی ایمنسٹی کی آن لائن پٹیشن پر دستخط کر سکتے ہیں (نیچے لنک)۔',
+ sending:'بھیجا جا رہا ہے …',thanksH:'دستخط کرنے کا شکریہ!',
+ thanksP:'آپ کے دستخط محفوظ ہو گئے ہیں اور اس فہرست میں شامل ہوں گے جو ڈاک کے ذریعے اسلام آباد جائے گی۔ آپ کی تصدیق:',
+ rId:'دستخط آئی ڈی',rTime:'وقت',rName:'نام',rCountry:'شہر، ملک',rHash:'چیک سم (SHA-256)',rSig:'دستخط',
+ saveReceipt:'تصدیق محفوظ / پرنٹ کریں',share:'لنک شیئر کریں',copied:'لنک کاپی ہو گیا',
+ shareText:'ایمان اور ہادی کو رہا کرو – وزیرِ اعظم پاکستان کے نام اپیل پر دستخط کریں:',
+ privH:'ڈیٹا کا تحفظ',howH:'دستخط کیسے استعمال ہوں گے؟',
+ howP:'ہر دستخط وقت، آئی ڈی اور چیک سم کے ساتھ محفوظ ہوتا ہے۔ بھیجنے کے لیے دستخط 15، 15 سطروں کی فہرستوں پر پرنٹ کیے جاتے ہیں – نام، ملک اور آپ کے بنائے ہوئے دستخط – اور ڈاک کے ذریعے وزیرِ اعظم پاکستان کو بھیجے جاتے ہیں۔ تمام آئی ڈیز اور چیک سمز کا ریکارڈ منتظم کے پاس رہتا ہے۔',
+ alt:'براہِ راست ایمنسٹی پر دستخط کرنا چاہتے ہیں؟',altLink:'سرکاری آن لائن پٹیشن',
+ notAmnesty:'یہ رائٹ فار رائٹس کے تحت ایک نجی دستخطی مہم ہے، ایمنسٹی انٹرنیشنل کا صفحہ نہیں۔',
+ testmode:'ٹیسٹ موڈ: سرور ابھی منسلک نہیں – دستخط صرف اسی براؤزر میں محفوظ ہیں۔'},
+hi:{kicker:'राइट फ़ॉर राइट्स 2026 · पाकिस्तान',title:'ईमान और हादी को रिहा करो',
+ lead:'पाकिस्तान में मानवाधिकारों के दो वकील दूसरों के लिए आवाज़ उठाने की वजह से जेल में हैं। यहाँ ऑनलाइन हस्ताक्षर करें – हम सूची छापकर डाक से प्रधानमंत्री को भेजेंगे।',
+ signed:'हस्ताक्षर',appealH:'अपील',appealTr:'हिंदी में: “माननीय प्रधानमंत्री, मैं आपसे माँग करता/करती हूँ कि ईमान मज़ारी-हाज़िर और हादी अली चट्ठा को तुरंत और बिना शर्त रिहा किया जाए, उनकी सज़ाएँ रद्द की जाएँ और उनके ख़िलाफ़ सभी आरोप वापस लिए जाएँ।”',
+ whyH:'मामला क्या है?',
+ f1:'ईमान मज़ारी-हाज़िर और हादी अली चट्ठा पति-पत्नी और मानवाधिकार वकील हैं। वे जबरन गुमशुदगी, ईशनिंदा के आरोपों और भेदभाव के पीड़ितों की पैरवी करते हैं – अक्सर मुफ़्त।',
+ f2:'24 जनवरी 2026 को सोशल मीडिया पोस्ट के कारण उन्हें 10 से 17 साल की सज़ा सुनाई गई।',
+ f3:'सितंबर में सज़ा निलंबित होने के बाद उन्हें तुरंत फिर गिरफ़्तार कर लिया गया; 29 अक्टूबर 2026 को आतंकवाद-विरोधी अदालत ने अनुचित मुक़दमे के बाद दोनों को और 10-10 साल की सज़ा दी।',
+ f4:'हिरासत में दोनों की सेहत बिगड़ी है और उन्हें पर्याप्त इलाज नहीं मिल रहा।',
+ formH:'अभी हस्ताक्षर करें',first:'पहला नाम *',last:'उपनाम *',city:'शहर',country:'देश *',
+ email:'ई-मेल (वैकल्पिक)',emailHint:'केवल सवालों या हस्ताक्षर वापस लेने के लिए। सूची पर नहीं छपेगा।',
+ sig:'हस्ताक्षर *',sigPh:'यहाँ उँगली या माउस से हस्ताक्षर करें',sigHint:'काग़ज़ की तरह हस्ताक्षर करें। नाम लैटिन अक्षरों में लिखना बेहतर है।',clear:'मिटाएँ',
+ consentTr:'हिंदी में: मैं इस अपील पर हस्ताक्षर करता/करती हूँ और स्पष्ट सहमति देता/देती हूँ कि मेरा नाम, शहर, देश और हस्ताक्षर सहेजे जाएँ और सूची के रूप में डाक से पाकिस्तान के प्रधानमंत्री को भेजे जाएँ। मुझे पता है कि पाकिस्तान में डेटा सुरक्षा यूरोपीय संघ के स्तर की नहीं है और मेरे हस्ताक्षर से मेरी राजनीतिक राय पता चलती है। स्वैच्छिक; सूची भेजे जाने तक वापस ली जा सकती है।',
+ submit:'हस्ताक्षर करें',
+ eMissing:'कृपया पहला नाम, उपनाम और देश भरें।',eSig:'कृपया ऊपर वाले बॉक्स में हस्ताक्षर करें।',eConsent:'कृपया सहमति की पुष्टि करें।',
+ eDup:'इस नाम से पहले ही हस्ताक्षर हो चुके हैं। धन्यवाद!',eNet:'भेजना विफल रहा। इंटरनेट जाँचकर फिर कोशिश करें।',eClosed:'हस्ताक्षर अभियान समाप्त हो गया है। आप अब भी एमनेस्टी की ऑनलाइन याचिका पर हस्ताक्षर कर सकते हैं (नीचे लिंक)।',
+ sending:'भेजा जा रहा है …',thanksH:'हस्ताक्षर के लिए धन्यवाद!',
+ thanksP:'आपके हस्ताक्षर सहेज लिए गए हैं और उस सूची में होंगे जो डाक से इस्लामाबाद जाएगी। आपकी पुष्टि:',
+ rId:'हस्ताक्षर आईडी',rTime:'समय',rName:'नाम',rCountry:'शहर, देश',rHash:'चेकसम (SHA-256)',rSig:'हस्ताक्षर',
+ saveReceipt:'पुष्टि सहेजें / प्रिंट करें',share:'लिंक साझा करें',copied:'लिंक कॉपी हो गया',
+ shareText:'ईमान और हादी को रिहा करो – पाकिस्तान के प्रधानमंत्री से अपील पर हस्ताक्षर करें:',
+ privH:'डेटा सुरक्षा',howH:'हस्ताक्षर का उपयोग कैसे होगा?',
+ howP:'हर हस्ताक्षर समय, आईडी और चेकसम के साथ सहेजा जाता है। भेजने के लिए हस्ताक्षर 15-15 पंक्तियों की सूचियों पर छापे जाते हैं – नाम, देश और आपका बनाया हस्ताक्षर – और डाक से पाकिस्तान के प्रधानमंत्री को भेजे जाते हैं। सभी आईडी और चेकसम का रिकॉर्ड आयोजक के पास रहता है।',
+ alt:'सीधे एमनेस्टी पर हस्ताक्षर करना चाहते हैं?',altLink:'आधिकारिक ऑनलाइन याचिका',
+ notAmnesty:'यह राइट फ़ॉर राइट्स के तहत एक निजी हस्ताक्षर अभियान है, एमनेस्टी इंटरनेशनल का पेज नहीं।',
+ testmode:'टेस्ट मोड: सर्वर अभी जुड़ा नहीं – हस्ताक्षर केवल इसी ब्राउज़र में सहेजे गए हैं।'}
+};
+
+const PRIV = {
+de:()=>`<p><b>Verantwortlich:</b> ${P.ORGANIZER}, ${P.CONTACT_NAME}, <a href="mailto:${P.CONTACT_EMAIL}">${P.CONTACT_EMAIL}</a>.</p>
+<p><b>Zweck:</b> Sammlung von Unterschriften für den Appell und Versand der Liste an den Premierminister von Pakistan.</p>
+<p><b>Daten:</b> Vor- und Nachname, Ort, Land, gezeichnete Unterschrift, freiwillig E-Mail; technisch Zeitpunkt, ID, Prüfsumme, Browserkennung. Auf die gedruckte Liste kommen nur Name, Land und Unterschrift.</p>
+<p><b>Rechtsgrundlage:</b> ausdrückliche Einwilligung (Art. 6 Abs. 1 lit. a, Art. 9 Abs. 2 lit. a DSGVO); Übermittlung nach Pakistan auf Grundlage ausdrücklicher Einwilligung nach Information über die Risiken (Art. 49 Abs. 1 lit. a DSGVO). Wer Angehörige oder Verbindungen in Pakistan hat, sollte bedenken, dass der Name den pakistanischen Behörden bekannt wird.</p>
+<p><b>Speicherung:</b> in einer Google-Tabelle (Google Ireland Ltd. als Auftragsverarbeiter). Löschung spätestens 3 Monate nach dem Versand; nur das Prüfprotokoll (ID, Zeitpunkt, Prüfsumme, ohne Unterschriftsbild) bleibt bis 31.12.2027 als Nachweis.</p>
+<p><b>Deine Rechte:</b> Auskunft, Berichtigung, Löschung, Widerruf der Einwilligung bis zum Versand (E-Mail mit deiner Unterschriften-ID genügt), Beschwerde bei einer Datenschutzaufsichtsbehörde.</p>`,
+};
+PRIV.en = PRIV.uk = PRIV.ru = PRIV.ur = PRIV.hi = PRIV.de; // rechtsverbindlich auf Deutsch
+
+let lang = (new URLSearchParams(location.search).get('lang') || localStorage.getItem('ih_lang') || (navigator.language||'de').slice(0,2)).toLowerCase();
+if (!T[lang]) lang = 'de';
+
+function applyLang(){
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang==='ur' ? 'rtl' : 'ltr';
+  const t = T[lang];
+  document.querySelectorAll('[data-t]').forEach(el => { const v = t[el.dataset.t]; if (v !== undefined) el.textContent = v; el.hidden = el.dataset.t==='appealTr' && !v; });
+  document.querySelectorAll('.langs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l===lang));
+  document.getElementById('consentDe').textContent = CONSENT_DE;
+  const at = document.getElementById('appealTr'); at.dir = lang==='ur'?'rtl':'ltr';
+  const tr = document.getElementById('consentTr'); tr.textContent = t.consentTr; tr.hidden = !t.consentTr;
+  document.getElementById('privacy').innerHTML = PRIV[lang]() + (lang!=='de' ? '<p><i>Deutsche Fassung ist maßgeblich.</i></p>' : '');
+  document.getElementById('testmode').hidden = !!P.API_URL;
+}
+document.querySelectorAll('.langs button').forEach(b => b.onclick = () => { lang = b.dataset.l; localStorage.setItem('ih_lang', lang); applyLang(); });
+document.getElementById('org').textContent = P.ORGANIZER;
+document.getElementById('amnestyLink').href = P.AMNESTY_PETITION;
+document.getElementById('foot').innerHTML = `Verantwortlich / Kontakt: ${P.ORGANIZER} · ${P.CONTACT_NAME} · <a href="mailto:${P.CONTACT_EMAIL}">${P.CONTACT_EMAIL}</a> · <a href="${P.WEBSITE}" target="_blank" rel="noopener">${P.WEBSITE.replace('https://','')}</a>`;
+applyLang();
+
+/* ---------- Unterschriftsfeld ---------- */
+const pad = document.getElementById('pad'), box = document.getElementById('sigbox'), ph = document.getElementById('ph');
+const ctx = pad.getContext('2d');
+let strokes = [], cur = null, inkLen = 0;
+function sizePad(){
+  const r = box.getBoundingClientRect(), dpr = Math.max(1, window.devicePixelRatio||1);
+  pad.width = r.width*dpr; pad.height = r.height*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); redraw();
+}
+function redraw(){
+  const r = box.getBoundingClientRect();
+  ctx.clearRect(0,0,r.width,r.height);
+  ctx.lineCap='round'; ctx.lineJoin='round'; ctx.strokeStyle='#0d1b3e'; ctx.lineWidth=2.4;
+  for (const s of strokes){ ctx.beginPath(); s.forEach((p,i)=> i?ctx.lineTo(p.x*r.width,p.y*r.height):ctx.moveTo(p.x*r.width,p.y*r.height)); if(s.length===1){ctx.lineTo(s[0].x*r.width+0.1,s[0].y*r.height)} ctx.stroke(); }
+}
+function pos(e){ const r = box.getBoundingClientRect(); return {x:(e.clientX-r.left)/r.width, y:(e.clientY-r.top)/r.height}; }
+pad.addEventListener('pointerdown', e => { e.preventDefault(); pad.setPointerCapture(e.pointerId); cur=[pos(e)]; strokes.push(cur); ph.hidden=true; redraw(); });
+pad.addEventListener('pointermove', e => { if(!cur) return; e.preventDefault(); const p=pos(e), q=cur[cur.length-1]; inkLen += Math.hypot(p.x-q.x,(p.y-q.y)*0.35); cur.push(p); redraw(); });
+['pointerup','pointercancel','pointerleave'].forEach(ev => pad.addEventListener(ev, ()=> cur=null));
+document.getElementById('clear').onclick = () => { strokes=[]; inkLen=0; ph.hidden=false; redraw(); };
+new ResizeObserver(sizePad).observe(box);
+
+function exportSig(){
+  // Zuschneiden und auf max. 420×140 verkleinern → kleines PNG
+  const pts = strokes.flat(); if(!pts.length) return '';
+  const W = 900, H = 300; // virtuelles Raster
+  let minX=1,minY=1,maxX=0,maxY=0; pts.forEach(p=>{minX=Math.min(minX,p.x);minY=Math.min(minY,p.y);maxX=Math.max(maxX,p.x);maxY=Math.max(maxY,p.y);});
+  const r = box.getBoundingClientRect(), aspect = r.width/r.height;
+  const bw = Math.max(maxX-minX, .05)*aspect, bh = Math.max(maxY-minY, .05);
+  const outW = 420, outH = 140, pad8 = 10;
+  const scale = Math.min((outW-2*pad8)/bw, (outH-2*pad8)/bh);
+  const c = document.createElement('canvas'); c.width=outW; c.height=outH;
+  const g = c.getContext('2d'); g.lineCap='round'; g.lineJoin='round'; g.strokeStyle='#0d1b3e'; g.lineWidth=2.6;
+  const ox = (outW - bw*scale)/2, oy = (outH - bh*scale)/2;
+  for (const s of strokes){ g.beginPath(); s.forEach((p,i)=>{const x=ox+(p.x-minX)*aspect*scale, y=oy+(p.y-minY)*scale; i?g.lineTo(x,y):g.moveTo(x,y);}); if(s.length===1) g.lineTo(ox+(s[0].x-minX)*aspect*scale+0.5, oy+(s[0].y-minY)*scale); g.stroke(); }
+  return c.toDataURL('image/png');
+}
+
+/* ---------- Zähler ---------- */
+function localStore(){ try { return JSON.parse(localStorage.getItem('ih_test_signatures')||'[]'); } catch(e){ return []; } }
+async function loadCount(){
+  const el = document.getElementById('count');
+  if (!P.API_URL){ el.textContent = localStore().length; return; }
+  try { const r = await fetch(P.API_URL+'?action=count'); const j = await r.json(); if (j.ok) el.textContent = j.count; } catch(e){}
+}
+loadCount();
+
+/* ---------- Senden ---------- */
+async function sha256Hex(s){ const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)); return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''); }
+const $ = id => document.getElementById(id);
+$('f').addEventListener('submit', async e => {
+  e.preventDefault();
+  const t = T[lang], err = $('err'); err.textContent='';
+  const today = new Date().toISOString().slice(0,10);
+  if (today > P.COLLECT_UNTIL){ err.textContent = t.eClosed; return; }
+  const d = { first:$('first').value.trim(), last:$('last').value.trim(), city:$('city').value.trim(), country:$('country').value.trim(),
+    email:$('email').value.trim(), consent:$('consent').checked, website:$('website').value, ua:navigator.userAgent, lang };
+  if (!d.first || !d.last || !d.country){ err.textContent = t.eMissing; return; }
+  if (inkLen < 0.25 || !strokes.length){ err.textContent = t.eSig; return; }
+  if (!d.consent){ err.textContent = t.eConsent; return; }
+  d.signature = exportSig();
+  const btn = $('submit'); btn.disabled = true; btn.textContent = t.sending;
+  try {
+    let res;
+    if (P.API_URL){
+      const r = await fetch(P.API_URL, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(d) });
+      res = await r.json();
+    } else {
+      const list = localStore(), ts = new Date().toISOString();
+      if (list.some(x => (x.first+'|'+x.last+'|'+x.country).toLowerCase() === (d.first+'|'+d.last+'|'+d.country).toLowerCase())) res = {ok:false,error:'duplicate'};
+      else {
+        const id = 'IH-' + Math.random().toString(36).slice(2,8).toUpperCase();
+        const hash = await sha256Hex([ts,id,d.first,d.last,d.city,d.country,d.email,P.CONSENT_VERSION,d.signature].join('\n'));
+        list.push({ts,id,first:d.first,last:d.last,city:d.city,country:d.country,email:d.email,consent:P.CONSENT_VERSION,signature:d.signature,hash,withdrawn:false});
+        localStorage.setItem('ih_test_signatures', JSON.stringify(list));
+        res = {ok:true,id,ts,hash,count:list.length};
+      }
+    }
+    if (!res.ok){ err.textContent = res.error==='duplicate' ? t.eDup : t.eNet; return; }
+    showReceipt(d, res);
+  } catch(ex){ err.textContent = t.eNet; }
+  finally { btn.disabled = false; btn.textContent = t.submit; }
+});
+
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function showReceipt(d, res){
+  const t = T[lang];
+  $('formCard').hidden = true; $('doneCard').hidden = false;
+  if (res.count != null) $('count').textContent = res.count;
+  const when = new Date(res.ts).toLocaleString({uk:'uk-UA',ru:'ru-RU',en:'en-GB',ur:'ur-PK',hi:'hi-IN'}[lang]||'de-DE', {dateStyle:'medium', timeStyle:'medium'});
+  $('receipt').innerHTML = `<b>Appell an den Premierminister von Pakistan: Freilassung von Imaan Mazari-Hazir und Hadi Ali Chattha</b>
+  <dl><dt>${t.rId}</dt><dd>${esc(res.id)}</dd><dt>${t.rTime}</dt><dd>${esc(when)}</dd>
+  <dt>${t.rName}</dt><dd>${esc(d.first)} ${esc(d.last)}</dd><dt>${t.rCountry}</dt><dd>${esc([d.city,d.country].filter(Boolean).join(', '))}</dd>
+  <dt>${t.rSig}</dt><dd><img src="${d.signature}" alt=""></dd>
+  <dt>${t.rHash}</dt><dd style="font-family:ui-monospace,Consolas,monospace;font-weight:400;font-size:12px">${esc(res.hash)}</dd></dl>
+  <div class="small">${esc(P.ORGANIZER)} · ${esc(P.CONTACT_EMAIL)} · Einwilligung ${esc(P.CONSENT_VERSION)}</div>`;
+  $('doneCard').scrollIntoView({behavior:'smooth', block:'start'});
+}
+$('printBtn').onclick = () => window.print();
+$('shareBtn').onclick = async () => {
+  const t = T[lang], url = location.origin + location.pathname;
+  if (navigator.share){ try { await navigator.share({title:t.title, text:t.shareText, url}); } catch(e){} }
+  else { await navigator.clipboard.writeText(t.shareText+' '+url); $('shareBtn').textContent = t.copied; }
+};
+</script>
+</body>
+</html>

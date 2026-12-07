@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Sammler – Listen drucken</title>
+<script src="config.js?v=1"></script>
+<style>
+:root{--ink:#16202a;--ink2:#56626d;--line:#ddd6c9;--accent:#b8462e;--paper:#f7f4ee}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--paper)}
+.ui{max-width:980px;margin:0 auto;padding:22px 18px 60px}
+h1{font-family:Georgia,serif;margin:0 0 4px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input[type=password],input[type=text],textarea{font:inherit;padding:9px 11px;border:1px solid #cfc6b6;border-radius:9px}
+button{font:inherit;font-weight:600;border:0;border-radius:10px;padding:10px 14px;background:var(--accent);color:#fff;cursor:pointer}
+button.g{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.stats{display:flex;gap:22px;flex-wrap:wrap}
+.stats div b{font-size:26px;display:block}
+table.list{width:100%;border-collapse:collapse;font-size:13px}
+table.list th,table.list td{border-bottom:1px solid #eee;padding:6px;text-align:left;vertical-align:middle}
+table.list img{height:30px}
+.muted{color:var(--ink2);font-size:13px}
+.err{color:#a3261b}
+#print{display:none}
+
+/* ---------- Druck ---------- */
+@page{size:A4;margin:12mm 12mm 12mm 12mm}
+@media print{
+  body{background:#fff}
+  .ui{display:none}
+  #print{display:block}
+}
+.sheet{page-break-after:always;break-after:page;font-family:Arial,Helvetica,sans-serif;color:#000;height:271mm;display:flex;flex-direction:column}
+.sheet:last-child{page-break-after:auto;break-after:auto}
+.sh-top{display:flex;justify-content:space-between;gap:10mm;font-size:9.5pt}
+.sh-to{line-height:1.35}
+.sh-to b{font-size:10.5pt}
+.sh-meta{text-align:right;font-size:8.5pt;color:#333}
+.sh-title{font-size:15pt;font-weight:bold;margin:5mm 0 2mm}
+.sh-appeal{font-size:9.6pt;line-height:1.38;margin:0 0 1.5mm}
+.sh-appeal.de{color:#222}
+table.sig{width:100%;border-collapse:collapse;margin-top:3mm;table-layout:fixed}
+table.sig th{font-size:8.5pt;text-align:left;border-bottom:1.2pt solid #000;padding:1.2mm 1.5mm}
+table.sig td{border-bottom:.5pt solid #777;height:12.6mm;padding:0 1.5mm;font-size:10pt;vertical-align:middle;overflow:hidden}
+table.sig td.n{width:7mm;color:#555;font-size:8.5pt}
+table.sig td.sg img{max-height:11mm;max-width:100%;display:block}
+table.sig td.id{font-size:7pt;color:#555;font-family:Consolas,monospace}
+.sh-foot{margin-top:auto;font-size:7.6pt;color:#333;display:flex;justify-content:space-between;gap:6mm;padding-top:2mm;border-top:.5pt solid #999}
+.proto{font-family:Arial,sans-serif;font-size:8pt;color:#000}
+.proto h2{font-size:14pt;margin:0 0 2mm}
+.proto table{width:100%;border-collapse:collapse}
+.proto th,.proto td{border-bottom:.4pt solid #999;padding:1mm 1.2mm;text-align:left}
+.proto td.h{font-family:Consolas,monospace;font-size:6.6pt;word-break:break-all}
+</style>
+</head>
+<body>
+<div class="ui">
+  <h1>Unterschriften – Sammler-Bereich</h1>
+  <div class="muted">Listen à 15 Unterschriften zum Ausdrucken, Prüfprotokoll, Export. Nicht öffentlich weitergeben.</div>
+
+  <div class="card">
+    <div class="row">
+      <input type="password" id="key" placeholder="Sammler-Schlüssel" size="26">
+      <button id="load">Unterschriften laden</button>
+      <span class="muted" id="src"></span>
+    </div>
+    <div class="err" id="err"></div>
+  </div>
+
+  <div class="card" id="panel" hidden>
+    <div class="stats" id="stats"></div>
+    <div class="row" style="margin-top:14px">
+      <label><input type="checkbox" id="optId" checked> ID je Zeile drucken</label>
+      <label><input type="checkbox" id="optCity"> Ort mitdrucken</label>
+      <label><input type="checkbox" id="optProto" checked> Prüfprotokoll anhängen</label>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button id="printLists">Listen drucken / als PDF speichern</button>
+      <button class="g" id="printProto">Nur Prüfprotokoll</button>
+      <button class="g" id="csv">CSV exportieren</button>
+      <button class="g" id="json">Sicherung (JSON)</button>
+      <label class="g" style="border:1px solid var(--line);border-radius:10px;padding:9px 12px;cursor:pointer;background:#fff;font-weight:600">JSON importieren<input type="file" id="imp" accept=".json" hidden></label>
+    </div>
+    <p class="muted">Drucken: im Dialog „A4“, „Ränder: Standard“ und „Hintergrundgrafiken“ wählen. Für PDF „Als PDF speichern“. Versand bis <b id="sendBy"></b>.</p>
+    <div style="max-height:420px;overflow:auto;margin-top:10px">
+      <table class="list"><thead><tr><th>#</th><th>Zeit</th><th>ID</th><th>Name</th><th>Land</th><th>Unterschrift</th><th>Status</th></tr></thead><tbody id="rows"></tbody></table>
+    </div>
+  </div>
+</div>
+
+<div id="print"></div>
+
+<script>
+const P = window.PETITION;
+let DATA = [], CONSENT = P.CONSENT_VERSION;
+const $ = id => document.getElementById(id);
+const esc = s => String(s==null?'':s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = iso => { const d = new Date(iso); return isNaN(d) ? iso : d.toLocaleString('de-DE',{dateStyle:'short',timeStyle:'short'}); };
+$('sendBy').textContent = P.SEND_BY;
+$('key').value = sessionStorage.getItem('ih_key') || '';
+
+$('load').onclick = async () => {
+  $('err').textContent = '';
+  if (!P.API_URL){
+    DATA = JSON.parse(localStorage.getItem('ih_test_signatures')||'[]');
+    $('src').textContent = 'Testmodus: Daten aus diesem Browser'; render(); return;
+  }
+  const key = $('key').value.trim(); sessionStorage.setItem('ih_key', key);
+  $('src').textContent = 'lädt …';
+  try {
+    const r = await fetch(P.API_URL + '?action=list&key=' + encodeURIComponent(key));
+    const j = await r.json();
+    if (!j.ok){ $('err').textContent = j.error==='key' ? 'Falscher Schlüssel.' : 'Fehler: '+j.error; $('src').textContent=''; return; }
+    DATA = j.items; CONSENT = j.consentVersion || CONSENT;
+    $('src').textContent = 'Stand: ' + new Date().toLocaleString('de-DE'); render();
+  } catch(e){ $('err').textContent = 'Server nicht erreichbar.'; $('src').textContent=''; }
+};
+
+const active = () => DATA.filter(x => !x.withdrawn);
+function render(){
+  $('panel').hidden = false;
+  const a = active(), byC = {};
+  a.forEach(x => byC[x.country] = (byC[x.country]||0)+1);
+  const top = Object.entries(byC).sort((p,q)=>q[1]-p[1]).slice(0,4).map(([c,n])=>`${esc(c)}: ${n}`).join(' · ');
+  $('stats').innerHTML = `<div><b>${a.length}</b>gültige Unterschriften</div><div><b>${Math.ceil(a.length/15)||0}</b>Listen à 15</div><div><b>${DATA.length-a.length}</b>widerrufen</div><div class="muted" style="align-self:end">${top}</div>`;
+  $('rows').innerHTML = DATA.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(fmt(x.ts))}</td><td>${esc(x.id)}</td><td>${esc(x.first)} ${esc(x.last)}</td><td>${esc(x.country)}</td><td><img src="${esc(x.signature)}" alt=""></td><td>${x.withdrawn?'<span class="err">widerrufen</span>':'gültig'}</td></tr>`).join('');
+}
+
+function sheetHtml(chunk, idx, total, startNo){
+  const showId = $('optId').checked, showCity = $('optCity').checked;
+  const rows = [];
+  for (let i=0;i<15;i++){
+    const x = chunk[i];
+    rows.push(`<tr><td class="n">${startNo+i}</td>
+      <td>${x?esc(x.first+' '+x.last):''}</td>
+      <td>${x?esc(showCity && x.city ? x.city+', '+x.country : x.country):''}</td>
+      <td class="sg">${x?`<img src="${esc(x.signature)}" alt="">`:''}</td>
+      ${showId?`<td class="id">${x?esc(x.id)+'<br>'+esc(new Date(x.ts).toLocaleDateString('de-DE')):''}</td>`:''}</tr>`);
+  }
+  return `<section class="sheet">
+    <div class="sh-top">
+      <div class="sh-to">${P.RECIPIENT.map((l,i)=> i===0?`<b>${esc(l)}</b>`:esc(l)).join('<br>')}</div>
+      <div class="sh-meta">Sheet / Blatt ${idx} of ${total}<br>Signatures collected online by<br>${esc(P.ORGANIZER)}<br>${esc(P.CONTACT_EMAIL)}</div>
+    </div>
+    <div class="sh-title">Release Imaan Mazari-Hazir and Hadi Ali Chattha</div>
+    <p class="sh-appeal">Dear Prime Minister,<br>We, the undersigned, call on you to release human rights lawyers Imaan Mazari-Hazir and Hadi Ali Chattha immediately and unconditionally, to quash their convictions and drop all outstanding charges against them. Pending their release, please ensure they have adequate healthcare and regular access to their lawyers and family.</p>
+    <p class="sh-appeal de">Sehr geehrter Herr Premierminister, wir fordern Sie auf, die Menschenrechtsanwälte Imaan Mazari-Hazir und Hadi Ali Chattha sofort und bedingungslos freizulassen, ihre Verurteilungen aufzuheben und alle Anklagen gegen sie fallen zu lassen.</p>
+    <p class="sh-appeal" dir="rtl" lang="ur" style="font-family:'Segoe UI','Noto Naskh Arabic',Tahoma,sans-serif;font-size:10pt">محترم وزیرِ اعظم، ہم مطالبہ کرتے ہیں کہ انسانی حقوق کے وکلاء ایمان مزاری حاضر اور ہادی علی چٹھہ کو فوری اور غیر مشروط طور پر رہا کیا جائے، ان کی سزائیں کالعدم کی جائیں اور ان کے خلاف تمام الزامات واپس لیے جائیں۔</p>
+    <table class="sig"><colgroup><col style="width:7mm"><col style="width:${showId?'52mm':'60mm'}"><col style="width:${showId?'34mm':'40mm'}"><col>${showId?'<col style="width:22mm">':''}</colgroup>
+      <thead><tr><th>No.</th><th>Name</th><th>Country / Land</th><th>Signature / Unterschrift</th>${showId?'<th>ID / Date</th>':''}</tr></thead>
+      <tbody>${rows.join('')}</tbody></table>
+    <div class="sh-foot"><span>Signatures given electronically with explicit consent (EU GDPR Art. 9, 49) and printed for delivery. Each entry can be verified by its ID in the attached audit log.</span><span>${esc(P.ORGANIZER)} · ${new Date().toLocaleDateString('de-DE')}</span></div>
+  </section>`;
+}
+
+function protoHtml(){
+  const a = active();
+  return `<section class="sheet proto" style="height:auto">
+    <h2>Prüfprotokoll – Online-Unterschriften</h2>
+    <p>Appell an den Premierminister von Pakistan zur Freilassung von Imaan Mazari-Hazir und Hadi Ali Chattha.<br>
+    Sammler: ${esc(P.ORGANIZER)}, ${esc(P.CONTACT_NAME)}, ${esc(P.CONTACT_EMAIL)} · Einwilligungstext ${esc(CONSENT)} · erstellt ${new Date().toLocaleString('de-DE')}<br>
+    Gültige Unterschriften: <b>${a.length}</b> (widerrufen und nicht gedruckt: ${DATA.length-a.length}). Prüfsumme = SHA-256 über Zeitpunkt, ID, Name, Ort, Land, E-Mail, Einwilligungsversion und Unterschriftsbild, berechnet beim Eingang auf dem Server.</p>
+    <table><thead><tr><th>Nr.</th><th>Zeit (UTC)</th><th>ID</th><th>Name</th><th>Land</th><th>Einw.</th><th>SHA-256</th></tr></thead><tbody>
+    ${a.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(String(x.ts).replace('T',' ').slice(0,19))}</td><td>${esc(x.id)}</td><td>${esc(x.first+' '+x.last)}</td><td>${esc(x.country)}</td><td>${esc(x.consent)}</td><td class="h">${esc(x.hash)}</td></tr>`).join('')}
+    </tbody></table>
+    <p style="margin-top:6mm">Ort, Datum, Unterschrift Sammler: ______________________________________</p>
+  </section>`;
+}
+
+function doPrint(lists, proto){
+  const a = active();
+  if (!a.length){ alert('Keine gültigen Unterschriften.'); return; }
+  let html = '';
+  if (lists){
+    const total = Math.ceil(a.length/15);
+    for (let i=0;i<total;i++) html += sheetHtml(a.slice(i*15,i*15+15), i+1, total, i*15+1);
+  }
+  if (proto) html += protoHtml();
+  $('print').innerHTML = html;
+  const imgs = [...$('print').querySelectorAll('img')];
+  Promise.all(imgs.map(im => im.complete ? 1 : new Promise(r => im.onload = im.onerror = r))).then(() => window.print());
+}
+$('printLists').onclick = () => doPrint(true, $('optProto').checked);
+$('printProto').onclick = () => doPrint(false, true);
+
+function download(name, text, type){
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text],{type})); a.download = name; a.click();
+}
+$('csv').onclick = () => {
+  const head = ['Nr','Zeit_UTC','ID','Vorname','Name','Ort','Land','E-Mail','Einwilligung','SHA256','Status'];
+  const q = v => '"'+String(v==null?'':v).replace(/"/g,'""')+'"';
+  const lines = DATA.map((x,i)=>[i+1,x.ts,x.id,x.first,x.last,x.city,x.country,x.email,x.consent,x.hash,x.withdrawn?'widerrufen':'gueltig'].map(q).join(';'));
+  download('unterschriften_imaan_hadi.csv', '﻿'+[head.join(';'),...lines].join('\r\n'), 'text/csv');
+};
+$('json').onclick = () => download('unterschriften_imaan_hadi_'+new Date().toISOString().slice(0,10)+'.json', JSON.stringify({consentVersion:CONSENT, items:DATA}), 'application/json');
+$('imp').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try { const j = JSON.parse(await f.text()); DATA = j.items || j; CONSENT = j.consentVersion || CONSENT; $('src').textContent = 'Import: '+f.name; render(); }
+  catch(ex){ $('err').textContent = 'Datei nicht lesbar.'; }
+};
+</script>
+</body>
+</html>
