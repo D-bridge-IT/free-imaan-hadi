@@ -7,14 +7,14 @@
 <meta name="description" content="Unterschriftenliste an den Premierminister von Pakistan: Freilassung der Menschenrechtsanwälte Imaan Mazari-Hazir und Hadi Ali Chattha. Online unterschreiben – die Listen werden ausgedruckt und per Post verschickt.">
 <meta property="og:title" content="Freiheit für Imaan und Hadi – jetzt unterschreiben">
 <meta property="og:description" content="Zwei Menschenrechtsanwälte in Pakistan in Haft. Unterschreib den Appell an den Premierminister – in 1 Minute, auf dem Handy.">
-<link rel="stylesheet" href="style.css?v=3">
-<script src="config.js?v=1"></script>
+<link rel="stylesheet" href="style.css?v=4">
+<script src="config.js?v=2"></script>
 </head>
 <body>
 <header class="top"><div class="wrap bar">
   <span id="org"></span>
   <div class="langs" role="group" aria-label="Sprache">
-    <button data-l="de">DE</button><button data-l="en">EN</button><button data-l="ur" lang="ur">اردو</button><button data-l="hi" lang="hi">हिंदी</button><button data-l="uk">UA</button><button data-l="ru">RU</button>
+    <button data-l="de">DE</button><button data-l="en">EN</button><button data-l="ur" lang="ur">اردو</button><button data-l="hi" lang="hi">हिंदी</button>
   </div>
 </div></header>
 
@@ -65,12 +65,19 @@
 
       <div class="hp" aria-hidden="true"><label>Website<input id="website" type="text" tabindex="-1" autocomplete="off"></label></div>
 
+      <div class="risk" role="note"><b data-t="riskH"></b><p data-t="riskP"></p></div>
+
       <div class="consent">
         <input type="checkbox" id="consent" required>
         <label for="consent" style="font-weight:400;margin:0">
           <span id="consentDe" dir="ltr" lang="de" style="display:block"></span>
           <span class="tr" id="consentTr" style="display:block"></span>
+          <a href="datenschutz.html" target="_blank" class="small" data-t="privLink"></a>
         </label>
+      </div>
+      <div class="consent" style="margin-top:10px">
+        <input type="checkbox" id="age" required>
+        <label for="age" style="font-weight:400;margin:0"><span dir="ltr" lang="de" style="display:block">Ich bin mindestens 16 Jahre alt.</span><span class="tr" data-t="ageTr" style="display:block"></span></label>
       </div>
 
       <button class="btn" id="submit" type="submit" data-t="submit"></button>
@@ -98,22 +105,33 @@
       <summary data-t="howH"></summary>
       <p class="small" data-t="howP"></p>
     </details>
+    <details id="wd">
+      <summary data-t="wdH"></summary>
+      <p class="small" data-t="wdP"></p>
+      <div class="grid">
+        <div class="field"><label for="wdId" data-t="wdId"></label><input id="wdId" type="text" maxlength="12" placeholder="IH-XXXXXX" autocomplete="off"></div>
+        <div class="field"><label for="wdLast" data-t="wdLast"></label><input id="wdLast" type="text" maxlength="60" autocomplete="family-name"></div>
+      </div>
+      <button type="button" class="btn ghost" id="wdBtn" data-t="wdBtn" style="margin-top:0"></button>
+      <div class="err" id="wdMsg" role="status"></div>
+    </details>
     <p class="small" style="margin-bottom:0"><span data-t="alt"></span> <a id="amnestyLink" target="_blank" rel="noopener" data-t="altLink"></a></p>
   </section>
 </main>
 
 <footer class="wrap">
   <div id="foot"></div>
+  <div style="margin-top:6px"><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutzerklärung</a> · <a href="#wd" onclick="document.getElementById('wd').open=true">Widerruf</a></div>
   <div data-t="notAmnesty" style="margin-top:6px"></div>
 </footer>
 
 <script>
 const P = window.PETITION;
 const fmtDate = s => { const [y,m,d] = s.split('-'); return d+'.'+m+'.'+y; };
-const CONSENT_DE = `Ich unterzeichne den Appell an den Premierminister von Pakistan zur Freilassung von Imaan Mazari-Hazir und Hadi Ali Chattha. Ich willige ausdrücklich ein, dass ${P.ORGANIZER} meinen Namen, Ort, mein Land und meine Unterschrift speichert und auf einer Unterschriftenliste per Post an den Premierminister von Pakistan (Islamabad) übermittelt. Mir ist bewusst, dass Pakistan kein dem EU-Recht gleichwertiges Datenschutzniveau bietet und meine Unterschrift Rückschlüsse auf meine politische Haltung zulässt (Art. 9 Abs. 2 lit. a, Art. 49 Abs. 1 lit. a DSGVO). Die Einwilligung ist freiwillig und bis zum Versand widerrufbar.`;
+const CONSENT_DE = `Ich unterzeichne den Appell an den Premierminister von Pakistan zur Freilassung von Imaan Mazari-Hazir und Hadi Ali Chattha. Ich willige ausdrücklich ein, dass ${P.ORGANIZER} (Verantwortlicher) meinen Vor- und Nachnamen, Ort, Land, meine gezeichnete Unterschrift und – falls angegeben – meine E-Mail-Adresse zu diesem Zweck verarbeitet und dass Name, Land und Unterschrift auf einer Unterschriftenliste per Post an das Büro des Premierministers von Pakistan in Islamabad übermittelt werden (Art. 6 Abs. 1 lit. a, Art. 9 Abs. 2 lit. a DSGVO). Ich wurde darüber informiert, dass für Pakistan weder ein Angemessenheitsbeschluss der EU noch geeignete Garantien bestehen, dass die pakistanischen Behörden die Daten ohne Einschränkung speichern und nutzen können und dass meine Unterschrift meine politische Meinung erkennen lässt. In diese Übermittlung willige ich dennoch ausdrücklich ein (Art. 49 Abs. 1 lit. a DSGVO). Die Einwilligung ist freiwillig. Ich kann sie jederzeit mit Wirkung für die Zukunft widerrufen; nach dem Versand der Liste kann die Übermittlung nicht mehr rückgängig gemacht werden.`;
 
 const T = {
-de:{kicker:'Briefmarathon 2026 · Pakistan',title:'Freiheit für Imaan und Hadi',
+de:{riskH:"Bitte vor dem Unterschreiben lesen",riskP:"Deine Unterschrift geht mit Name und Land an die Regierung von Pakistan. Dort gilt kein europäischer Datenschutz, und die Unterschrift zeigt deine politische Haltung. Wer Familie in Pakistan hat, dorthin reisen will oder die pakistanische Staatsangehörigkeit besitzt, sollte das bedenken. Die Teilnahme ist freiwillig.",privLink:"Datenschutzerklärung lesen",ageTr:"",eAge:"Unterschreiben ist ab 16 Jahren möglich.",rWd:"Widerruf jederzeit mit dieser ID über das Widerrufsformular auf der Seite oder per E-Mail.",wdH:"Unterschrift widerrufen",wdP:"Gib deine Unterschriften-ID aus der Bestätigung und deinen Nachnamen ein. Die Unterschrift wird dann nicht verschickt und gelöscht. Wurde die Liste bereits verschickt, schreib uns bitte eine E-Mail.",wdId:"Unterschriften-ID",wdLast:"Nachname",wdBtn:"Unterschrift widerrufen",wdOk:"Widerrufen. Deine Unterschrift wird nicht verschickt.",wdNotFound:"Keine passende Unterschrift gefunden. Bitte ID und Nachnamen prüfen oder per E-Mail widerrufen.",wdSent:"Diese Liste wurde bereits verschickt. Bitte per E-Mail melden.",wdMissing:"Bitte ID (IH-…) und Nachnamen eingeben.",notAmnesty:"Unabhängige Unterschriftensammlung von German Medical Help e.V. zur Unterstützung der Forderung von Amnesty International. Keine Seite von Amnesty International.",kicker:"Appell an den Premierminister · Pakistan",title:'Freiheit für Imaan und Hadi',
  lead:'Zwei Menschenrechtsanwälte sitzen in Pakistan in Haft, weil sie sich für andere eingesetzt haben. Unterschreib hier online – wir drucken die Liste aus und schicken sie per Post an den Premierminister.',
  signed:'Unterschriften',appealH:'Der Appell',appealTr:'',
  whyH:'Worum geht es?',
@@ -135,9 +153,8 @@ de:{kicker:'Briefmarathon 2026 · Pakistan',title:'Freiheit für Imaan und Hadi'
  privH:'Datenschutz',howH:'Wie wird die Unterschrift verwendet?',
  howP:'Jede Unterschrift wird mit Zeitpunkt, ID und Prüfsumme gespeichert. Zum Versand werden die Unterschriften auf Listen mit je 15 Zeilen gedruckt – Name, Land und deine gezeichnete Unterschrift – und per Post an den Premierminister von Pakistan geschickt. Ein Prüfprotokoll mit allen IDs und Prüfsummen bleibt beim Sammler.',
  alt:'Lieber direkt bei Amnesty unterschreiben?',altLink:'Zur offiziellen Online-Petition',
- notAmnesty:'Diese Seite ist eine private Unterschriftensammlung im Rahmen des Briefmarathons und keine Seite von Amnesty International.',
  testmode:'Testmodus: Noch kein Server verbunden – Unterschriften werden nur in diesem Browser gespeichert.'},
-en:{kicker:'Write for Rights 2026 · Pakistan',title:'Free Imaan and Hadi',
+en:{riskH:"Please read before signing",riskP:"Your signature, name and country will be sent to the Government of Pakistan. European data protection does not apply there, and your signature shows your political opinion. If you have family in Pakistan, plan to travel there or hold Pakistani citizenship, please consider this. Taking part is voluntary.",privLink:"Read the privacy policy (German)",ageTr:"In English: I am at least 16 years old.",eAge:"You must be at least 16 to sign.",rWd:"You can withdraw at any time with this ID using the withdrawal form on the page or by e-mail.",wdH:"Withdraw my signature",wdP:"Enter the signature ID from your confirmation and your last name. Your signature will then not be sent and will be deleted. If the list has already been posted, please e-mail us.",wdId:"Signature ID",wdLast:"Last name",wdBtn:"Withdraw signature",wdOk:"Withdrawn. Your signature will not be sent.",wdNotFound:"No matching signature found. Please check ID and last name or withdraw by e-mail.",wdSent:"This list has already been posted. Please contact us by e-mail.",wdMissing:"Please enter the ID (IH-…) and your last name.",notAmnesty:"Independent signature collection by German Medical Help e.V. in support of Amnesty International’s demand. Not a page of Amnesty International.",kicker:"Appeal to the Prime Minister · Pakistan",title:'Free Imaan and Hadi',
  lead:'Two human rights lawyers are in prison in Pakistan for standing up for others. Sign here online – we print the list and post it to the Prime Minister.',
  signed:'signatures',appealH:'The appeal',appealTr:'English: “Dear Prime Minister, I call on you to release Imaan Mazari-Hazir and Hadi Ali Chattha immediately and unconditionally, quash their convictions and drop all charges against them.”',
  whyH:'What is this about?',
@@ -160,59 +177,8 @@ en:{kicker:'Write for Rights 2026 · Pakistan',title:'Free Imaan and Hadi',
  privH:'Privacy',howH:'How is my signature used?',
  howP:'Each signature is stored with time, ID and checksum. For posting, signatures are printed on lists of 15 rows – name, country and your drawn signature – and mailed to the Prime Minister of Pakistan. An audit log with all IDs and checksums stays with the organiser.',
  alt:'Prefer to sign with Amnesty directly?',altLink:'Official online petition',
- notAmnesty:'This page is a private signature collection as part of Write for Rights and is not a page of Amnesty International.',
  testmode:'Test mode: no server connected yet – signatures are stored in this browser only.'},
-uk:{kicker:'Марафон листів 2026 · Пакистан',title:'Свободу Іман і Хаді',
- lead:'Двоє правозахисних адвокатів у Пакистані сидять у в’язниці, бо заступалися за інших. Підпишіть онлайн – ми роздрукуємо список і надішлемо поштою прем’єр-міністру.',
- signed:'підписів',appealH:'Звернення',appealTr:'Українською: «Шановний пане прем’єр-міністре, закликаю вас негайно й беззастережно звільнити Іман Мазарі-Хазір і Хаді Алі Чатту, скасувати їхні вироки й зняти всі обвинувачення».',
- whyH:'Про що йдеться?',
- f1:'Іман Мазарі-Хазір і Хаді Алі Чатта – подружжя адвокатів-правозахисників. Вони захищають жертв насильницьких зникнень, звинувачень у богохульстві та дискримінації, часто безкоштовно.',
- f2:'24 січня 2026 року їх засудили до 10–17 років ув’язнення за дописи в соцмережах.',
- f3:'Після відстрочки вироку у вересні їх одразу знову заарештували; 29 жовтня 2026 року антитерористичний суд дав кожному ще 10 років без справедливого розгляду.',
- f4:'В ув’язненні в обох з’явилися проблеми зі здоров’ям, належної медичної допомоги немає.',
- formH:'Підписати зараз',first:'Ім’я *',last:'Прізвище *',city:'Місто',country:'Країна *',
- email:'E-mail (необов’язково)',emailHint:'Лише для запитань або відкликання. У список не потрапляє.',
- sig:'Підпис *',sigPh:'Підпишіться тут пальцем або мишею',sigHint:'Як на папері. Ім’я краще латиницею.',clear:'Стерти',
- consentTr:'Українською: я підписую звернення і прямо погоджуюся, що моє ім’я, місто, країна й підпис зберігаються і надсилаються поштою у списку прем’єр-міністру Пакистану. Я знаю, що Пакистан не має захисту даних на рівні ЄС і що підпис розкриває мою політичну позицію. Добровільно; можна відкликати до відправлення.',
- submit:'Підписати',
- eMissing:'Заповніть ім’я, прізвище та країну.',eSig:'Будь ласка, підпишіться в полі вище.',eConsent:'Підтвердіть згоду.',
- eDup:'Це ім’я вже підписало. Дякуємо!',eNet:'Не вдалося надіслати. Перевірте інтернет і спробуйте ще раз.',eClosed:'Збір завершено. Можна підписати онлайн-петицію Amnesty (посилання нижче).',
- sending:'Надсилаю …',thanksH:'Дякуємо за підпис!',
- thanksP:'Ваш підпис збережено, він буде у списку, який піде поштою до Ісламабада. Ваше підтвердження:',
- rId:'ID підпису',rTime:'Час',rName:'Ім’я',rCountry:'Місто, країна',rHash:'Контрольна сума (SHA-256)',rSig:'Підпис',
- saveReceipt:'Зберегти / роздрукувати',share:'Поділитися',copied:'Посилання скопійовано',
- shareText:'Свободу Іман і Хаді – підпишіть звернення до прем’єр-міністра Пакистану:',
- privH:'Захист даних',howH:'Як використовується підпис?',
- howP:'Кожен підпис зберігається з часом, ID і контрольною сумою. Для відправлення підписи друкуються у списки по 15 рядків – ім’я, країна і ваш намальований підпис – і надсилаються поштою прем’єр-міністру Пакистану. Протокол з усіма ID і контрольними сумами залишається в організатора.',
- alt:'Хочете підписати напряму в Amnesty?',altLink:'Офіційна онлайн-петиція',
- notAmnesty:'Це приватний збір підписів у межах Марафону листів, а не сторінка Amnesty International.',
- testmode:'Тестовий режим: сервер ще не підключено – підписи зберігаються лише в цьому браузері.'},
-ru:{kicker:'Марафон писем 2026 · Пакистан',title:'Свободу Иман и Хади',
- lead:'Двое адвокатов-правозащитников в Пакистане сидят в тюрьме за то, что заступались за других. Подпишите онлайн – мы распечатаем список и отправим почтой премьер-министру.',
- signed:'подписей',appealH:'Обращение',appealTr:'По-русски: «Уважаемый господин премьер-министр, призываю вас немедленно и безоговорочно освободить Иман Мазари-Хазир и Хади Али Чатту, отменить их приговоры и снять все обвинения».',
- whyH:'О чём речь?',
- f1:'Иман Мазари-Хазир и Хади Али Чатта – супруги, адвокаты-правозащитники. Они защищают жертв насильственных исчезновений, обвинений в богохульстве и дискриминации, часто бесплатно.',
- f2:'24 января 2026 года их приговорили к 10–17 годам заключения за посты в соцсетях.',
- f3:'После отсрочки приговора в сентябре их сразу снова арестовали; 29 октября 2026 года антитеррористический суд дал каждому ещё по 10 лет без справедливого процесса.',
- f4:'В заключении у обоих появились проблемы со здоровьем, нормальной медицинской помощи нет.',
- formH:'Подписать сейчас',first:'Имя *',last:'Фамилия *',city:'Город',country:'Страна *',
- email:'E-mail (необязательно)',emailHint:'Только для вопросов или отзыва подписи. В список не попадает.',
- sig:'Подпись *',sigPh:'Распишитесь здесь пальцем или мышью',sigHint:'Как на бумаге. Имя лучше латиницей.',clear:'Стереть',
- consentTr:'По-русски: я подписываю обращение и явно соглашаюсь, что моё имя, город, страна и подпись сохраняются и отправляются почтой в списке премьер-министру Пакистана. Я знаю, что в Пакистане нет защиты данных уровня ЕС и что подпись раскрывает мою политическую позицию. Добровольно; можно отозвать до отправки.',
- submit:'Подписать',
- eMissing:'Заполните имя, фамилию и страну.',eSig:'Пожалуйста, распишитесь в поле выше.',eConsent:'Подтвердите согласие.',
- eDup:'Это имя уже подписало. Спасибо!',eNet:'Не удалось отправить. Проверьте интернет и попробуйте ещё раз.',eClosed:'Сбор завершён. Можно подписать онлайн-петицию Amnesty (ссылка ниже).',
- sending:'Отправляю …',thanksH:'Спасибо за подпись!',
- thanksP:'Ваша подпись сохранена и будет в списке, который уйдёт почтой в Исламабад. Ваше подтверждение:',
- rId:'ID подписи',rTime:'Время',rName:'Имя',rCountry:'Город, страна',rHash:'Контрольная сумма (SHA-256)',rSig:'Подпись',
- saveReceipt:'Сохранить / распечатать',share:'Поделиться',copied:'Ссылка скопирована',
- shareText:'Свободу Иман и Хади – подпишите обращение к премьер-министру Пакистана:',
- privH:'Защита данных',howH:'Как используется подпись?',
- howP:'Каждая подпись сохраняется со временем, ID и контрольной суммой. Для отправки подписи печатаются в списки по 15 строк – имя, страна и ваша нарисованная подпись – и отправляются почтой премьер-министру Пакистана. Протокол со всеми ID и контрольными суммами остаётся у организатора.',
- alt:'Хотите подписать напрямую у Amnesty?',altLink:'Официальная онлайн-петиция',
- notAmnesty:'Это частный сбор подписей в рамках Марафона писем, а не страница Amnesty International.',
- testmode:'Тестовый режим: сервер ещё не подключён – подписи сохраняются только в этом браузере.'},
-ur:{kicker:'رائٹ فار رائٹس 2026 · پاکستان',title:'ایمان اور ہادی کو رہا کرو',
+ur:{riskH:"دستخط سے پہلے ضرور پڑھیں",riskP:"آپ کے دستخط، نام اور ملک حکومتِ پاکستان کو بھیجے جائیں گے۔ وہاں یورپی ڈیٹا تحفظ کے قوانین لاگو نہیں ہوتے، اور آپ کے دستخط سے آپ کی سیاسی رائے ظاہر ہوتی ہے۔ اگر آپ کا خاندان پاکستان میں ہے، آپ وہاں سفر کا ارادہ رکھتے ہیں یا آپ کے پاس پاکستانی شہریت ہے تو اس بات پر ضرور غور کریں۔ شرکت رضاکارانہ ہے۔",privLink:"رازداری کی پالیسی پڑھیں (جرمن)",ageTr:"اردو میں: میری عمر کم از کم 16 سال ہے۔",eAge:"دستخط کے لیے عمر کم از کم 16 سال ہونی چاہیے۔",rWd:"آپ اس آئی ڈی کے ساتھ صفحے پر موجود فارم یا ای میل کے ذریعے کسی بھی وقت دستخط واپس لے سکتے ہیں۔",wdH:"دستخط واپس لیں",wdP:"تصدیق میں دی گئی دستخط آئی ڈی اور اپنا خاندانی نام درج کریں۔ پھر آپ کے دستخط نہیں بھیجے جائیں گے اور حذف کر دیے جائیں گے۔ اگر فہرست پہلے ہی بھیجی جا چکی ہو تو براہِ کرم ہمیں ای میل کریں۔",wdId:"دستخط آئی ڈی",wdLast:"خاندانی نام",wdBtn:"دستخط واپس لیں",wdOk:"واپس لے لیا گیا۔ آپ کے دستخط نہیں بھیجے جائیں گے۔",wdNotFound:"کوئی مماثل دستخط نہیں ملا۔ آئی ڈی اور نام چیک کریں یا ای میل کے ذریعے واپس لیں۔",wdSent:"یہ فہرست پہلے ہی بھیجی جا چکی ہے۔ براہِ کرم ای میل کریں۔",wdMissing:"براہِ کرم آئی ڈی (IH-…) اور خاندانی نام درج کریں۔",notAmnesty:"یہ German Medical Help e.V. کی ایک آزاد دستخطی مہم ہے جو ایمنسٹی انٹرنیشنل کے مطالبے کی حمایت کرتی ہے۔ یہ ایمنسٹی انٹرنیشنل کا صفحہ نہیں۔",kicker:"وزیرِ اعظم کے نام اپیل · پاکستان",title:'ایمان اور ہادی کو رہا کرو',
  lead:'پاکستان میں انسانی حقوق کے دو وکیل دوسروں کے حق میں آواز اٹھانے کی وجہ سے قید ہیں۔ یہاں آن لائن دستخط کریں – ہم فہرست پرنٹ کر کے ڈاک کے ذریعے وزیرِ اعظم کو بھیجیں گے۔',
  signed:'دستخط',appealH:'اپیل',appealTr:'اردو میں: ”محترم وزیرِ اعظم، میں آپ سے مطالبہ کرتا/کرتی ہوں کہ ایمان مزاری حاضر اور ہادی علی چٹھہ کو فوری اور غیر مشروط طور پر رہا کیا جائے، ان کی سزائیں کالعدم کی جائیں اور ان کے خلاف تمام الزامات واپس لیے جائیں۔“',
  whyH:'معاملہ کیا ہے؟',
@@ -235,9 +201,8 @@ ur:{kicker:'رائٹ فار رائٹس 2026 · پاکستان',title:'ایمان
  privH:'ڈیٹا کا تحفظ',howH:'دستخط کیسے استعمال ہوں گے؟',
  howP:'ہر دستخط وقت، آئی ڈی اور چیک سم کے ساتھ محفوظ ہوتا ہے۔ بھیجنے کے لیے دستخط 15، 15 سطروں کی فہرستوں پر پرنٹ کیے جاتے ہیں – نام، ملک اور آپ کے بنائے ہوئے دستخط – اور ڈاک کے ذریعے وزیرِ اعظم پاکستان کو بھیجے جاتے ہیں۔ تمام آئی ڈیز اور چیک سمز کا ریکارڈ منتظم کے پاس رہتا ہے۔',
  alt:'براہِ راست ایمنسٹی پر دستخط کرنا چاہتے ہیں؟',altLink:'سرکاری آن لائن پٹیشن',
- notAmnesty:'یہ رائٹ فار رائٹس کے تحت ایک نجی دستخطی مہم ہے، ایمنسٹی انٹرنیشنل کا صفحہ نہیں۔',
  testmode:'ٹیسٹ موڈ: سرور ابھی منسلک نہیں – دستخط صرف اسی براؤزر میں محفوظ ہیں۔'},
-hi:{kicker:'राइट फ़ॉर राइट्स 2026 · पाकिस्तान',title:'ईमान और हादी को रिहा करो',
+hi:{riskH:"हस्ताक्षर से पहले ज़रूर पढ़ें",riskP:"आपके हस्ताक्षर, नाम और देश पाकिस्तान सरकार को भेजे जाएँगे। वहाँ यूरोपीय डेटा सुरक्षा लागू नहीं होती, और आपके हस्ताक्षर से आपकी राजनीतिक राय पता चलती है। अगर आपका परिवार पाकिस्तान में है, आप वहाँ जाने की योजना रखते हैं या आपके पास पाकिस्तानी नागरिकता है, तो इस पर ज़रूर विचार करें। भागीदारी स्वैच्छिक है।",privLink:"गोपनीयता नीति पढ़ें (जर्मन)",ageTr:"हिंदी में: मेरी उम्र कम से कम 16 वर्ष है।",eAge:"हस्ताक्षर के लिए उम्र कम से कम 16 वर्ष होनी चाहिए।",rWd:"आप इस आईडी से पेज पर दिए फ़ॉर्म या ई-मेल के ज़रिए कभी भी हस्ताक्षर वापस ले सकते हैं।",wdH:"हस्ताक्षर वापस लें",wdP:"पुष्टि में दी गई हस्ताक्षर आईडी और अपना उपनाम दर्ज करें। तब आपके हस्ताक्षर नहीं भेजे जाएँगे और हटा दिए जाएँगे। अगर सूची पहले ही भेजी जा चुकी है, तो कृपया हमें ई-मेल करें।",wdId:"हस्ताक्षर आईडी",wdLast:"उपनाम",wdBtn:"हस्ताक्षर वापस लें",wdOk:"वापस ले लिया गया। आपके हस्ताक्षर नहीं भेजे जाएँगे।",wdNotFound:"कोई मेल खाता हस्ताक्षर नहीं मिला। आईडी और उपनाम जाँचें या ई-मेल से वापस लें।",wdSent:"यह सूची पहले ही भेजी जा चुकी है। कृपया ई-मेल करें।",wdMissing:"कृपया आईडी (IH-…) और उपनाम दर्ज करें।",notAmnesty:"यह German Medical Help e.V. का एक स्वतंत्र हस्ताक्षर अभियान है, जो एमनेस्टी इंटरनेशनल की माँग का समर्थन करता है। यह एमनेस्टी इंटरनेशनल का पेज नहीं है।",kicker:"प्रधानमंत्री से अपील · पाकिस्तान",title:'ईमान और हादी को रिहा करो',
  lead:'पाकिस्तान में मानवाधिकारों के दो वकील दूसरों के लिए आवाज़ उठाने की वजह से जेल में हैं। यहाँ ऑनलाइन हस्ताक्षर करें – हम सूची छापकर डाक से प्रधानमंत्री को भेजेंगे।',
  signed:'हस्ताक्षर',appealH:'अपील',appealTr:'हिंदी में: “माननीय प्रधानमंत्री, मैं आपसे माँग करता/करती हूँ कि ईमान मज़ारी-हाज़िर और हादी अली चट्ठा को तुरंत और बिना शर्त रिहा किया जाए, उनकी सज़ाएँ रद्द की जाएँ और उनके ख़िलाफ़ सभी आरोप वापस लिए जाएँ।”',
  whyH:'मामला क्या है?',
@@ -260,21 +225,17 @@ hi:{kicker:'राइट फ़ॉर राइट्स 2026 · पाकिस
  privH:'डेटा सुरक्षा',howH:'हस्ताक्षर का उपयोग कैसे होगा?',
  howP:'हर हस्ताक्षर समय, आईडी और चेकसम के साथ सहेजा जाता है। भेजने के लिए हस्ताक्षर 15-15 पंक्तियों की सूचियों पर छापे जाते हैं – नाम, देश और आपका बनाया हस्ताक्षर – और डाक से पाकिस्तान के प्रधानमंत्री को भेजे जाते हैं। सभी आईडी और चेकसम का रिकॉर्ड आयोजक के पास रहता है।',
  alt:'सीधे एमनेस्टी पर हस्ताक्षर करना चाहते हैं?',altLink:'आधिकारिक ऑनलाइन याचिका',
- notAmnesty:'यह राइट फ़ॉर राइट्स के तहत एक निजी हस्ताक्षर अभियान है, एमनेस्टी इंटरनेशनल का पेज नहीं।',
  testmode:'टेस्ट मोड: सर्वर अभी जुड़ा नहीं – हस्ताक्षर केवल इसी ब्राउज़र में सहेजे गए हैं।'}
 };
 
 const PRIV = {
-de:()=>`<p><b>Verantwortlich:</b> ${P.ORGANIZER}, ${P.CONTACT_NAME}, <a href="mailto:${P.CONTACT_EMAIL}">${P.CONTACT_EMAIL}</a>.</p>
-<p><b>Zweck:</b> Sammlung von Unterschriften für den Appell und Versand der Liste an den Premierminister von Pakistan.</p>
-<p><b>Daten:</b> Vor- und Nachname, Ort, Land, gezeichnete Unterschrift, freiwillig E-Mail; technisch Zeitpunkt, ID, Prüfsumme, Browserkennung. Auf die gedruckte Liste kommen nur Name, Land und Unterschrift.</p>
-<p><b>Rechtsgrundlage:</b> ausdrückliche Einwilligung (Art. 6 Abs. 1 lit. a, Art. 9 Abs. 2 lit. a DSGVO); Übermittlung nach Pakistan auf Grundlage ausdrücklicher Einwilligung nach Information über die Risiken (Art. 49 Abs. 1 lit. a DSGVO). Wer Angehörige oder Verbindungen in Pakistan hat, sollte bedenken, dass der Name den pakistanischen Behörden bekannt wird.</p>
-<p><b>Speicherung:</b> in einer Google-Tabelle (Google Ireland Ltd. als Auftragsverarbeiter). Löschung spätestens 3 Monate nach dem Versand; nur das Prüfprotokoll (ID, Zeitpunkt, Prüfsumme, ohne Unterschriftsbild) bleibt bis 31.12.2027 als Nachweis.</p>
-<p><b>Deine Rechte:</b> Auskunft, Berichtigung, Löschung, Widerruf der Einwilligung bis zum Versand (E-Mail mit deiner Unterschriften-ID genügt), Beschwerde bei einer Datenschutzaufsichtsbehörde.</p>`,
+de:()=>`<p><b>Verantwortlich:</b> ${P.ORGANIZER}, vertreten durch ${P.CONTACT_NAME}${P.ADDRESS?', '+P.ADDRESS:''}, <a href="mailto:${P.CONTACT_EMAIL}">${P.CONTACT_EMAIL}</a>.</p>
+<p><b>Kurz:</b> Wir verarbeiten Name, Ort, Land, Unterschrift und freiwillig E-Mail nur für diesen Appell, auf Grundlage deiner ausdrücklichen Einwilligung. Auf die Liste nach Pakistan kommen nur Name, Land und Unterschrift. Speicherung bei Google (Tabelle), Website bei GitHub. Löschung spätestens 3 Monate nach dem Versand. Du kannst jederzeit widerrufen (Formular unten) und hast Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit sowie Beschwerde bei einer Aufsichtsbehörde.</p>
+<p><a href="datenschutz.html">Vollständige Datenschutzerklärung</a></p>`,
 };
-PRIV.en = PRIV.uk = PRIV.ru = PRIV.ur = PRIV.hi = PRIV.de; // rechtsverbindlich auf Deutsch
+PRIV.en = PRIV.ur = PRIV.hi = PRIV.de; // rechtsverbindlich auf Deutsch
 
-let lang = (new URLSearchParams(location.search).get('lang') || localStorage.getItem('ih_lang') || (navigator.language||'de').slice(0,2)).toLowerCase();
+let lang = (new URLSearchParams(location.search).get('lang') || (navigator.language||'de').slice(0,2)).toLowerCase();
 if (!T[lang]) lang = 'de';
 
 function applyLang(){
@@ -289,10 +250,10 @@ function applyLang(){
   document.getElementById('privacy').innerHTML = PRIV[lang]() + (lang!=='de' ? '<p><i>Deutsche Fassung ist maßgeblich.</i></p>' : '');
   document.getElementById('testmode').hidden = !!P.API_URL;
 }
-document.querySelectorAll('.langs button').forEach(b => b.onclick = () => { lang = b.dataset.l; localStorage.setItem('ih_lang', lang); applyLang(); });
+document.querySelectorAll('.langs button').forEach(b => b.onclick = () => { lang = b.dataset.l; history.replaceState(null,'','?lang='+lang); applyLang(); });
 document.getElementById('org').textContent = P.ORGANIZER;
 document.getElementById('amnestyLink').href = P.AMNESTY_PETITION;
-document.getElementById('foot').innerHTML = `Verantwortlich / Kontakt: ${P.ORGANIZER} · ${P.CONTACT_NAME} · <a href="mailto:${P.CONTACT_EMAIL}">${P.CONTACT_EMAIL}</a> · <a href="${P.WEBSITE}" target="_blank" rel="noopener">${P.WEBSITE.replace('https://','')}</a>`;
+document.getElementById('foot').innerHTML = `Verantwortlich / Kontakt: ${P.ORGANIZER} · ${P.CONTACT_NAME} · <a href="mailto:${P.CONTACT_EMAIL}">${P.CONTACT_EMAIL}</a>` + (P.WEBSITE ? ` · <a href="${P.WEBSITE}" target="_blank" rel="noopener">${P.WEBSITE.replace('https://','')}</a>` : '');
 applyLang();
 
 /* ---------- Unterschriftsfeld ---------- */
@@ -336,7 +297,7 @@ function exportSig(){
 function localStore(){ try { return JSON.parse(localStorage.getItem('ih_test_signatures')||'[]'); } catch(e){ return []; } }
 async function loadCount(){
   const el = document.getElementById('count');
-  if (!P.API_URL){ el.textContent = localStore().length; return; }
+  if (!P.API_URL){ el.textContent = localStore().filter(x=>!x.withdrawn).length; return; }
   try { const r = await fetch(P.API_URL+'?action=count'); const j = await r.json(); if (j.ok) el.textContent = j.count; } catch(e){}
 }
 loadCount();
@@ -350,10 +311,11 @@ $('f').addEventListener('submit', async e => {
   const today = new Date().toISOString().slice(0,10);
   if (today > P.COLLECT_UNTIL){ err.textContent = t.eClosed; return; }
   const d = { first:$('first').value.trim(), last:$('last').value.trim(), city:$('city').value.trim(), country:$('country').value.trim(),
-    email:$('email').value.trim(), consent:$('consent').checked, website:$('website').value, ua:navigator.userAgent, lang };
+    email:$('email').value.trim(), consent:$('consent').checked, age16:$('age').checked, website:$('website').value, lang };
   if (!d.first || !d.last || !d.country){ err.textContent = t.eMissing; return; }
   if (inkLen < 0.25 || !strokes.length){ err.textContent = t.eSig; return; }
   if (!d.consent){ err.textContent = t.eConsent; return; }
+  if (!d.age16){ err.textContent = t.eAge; return; }
   d.signature = exportSig();
   const btn = $('submit'); btn.disabled = true; btn.textContent = t.sending;
   try {
@@ -372,7 +334,7 @@ $('f').addEventListener('submit', async e => {
         res = {ok:true,id,ts,hash,count:list.length};
       }
     }
-    if (!res.ok){ err.textContent = res.error==='duplicate' ? t.eDup : t.eNet; return; }
+    if (!res.ok){ err.textContent = ({duplicate:t.eDup, age:t.eAge, closed:t.eClosed, consent:t.eConsent, missing:t.eMissing, signature:t.eSig})[res.error] || t.eNet; return; }
     showReceipt(d, res);
   } catch(ex){ err.textContent = t.eNet; }
   finally { btn.disabled = false; btn.textContent = t.submit; }
@@ -383,16 +345,33 @@ function showReceipt(d, res){
   const t = T[lang];
   $('formCard').hidden = true; $('doneCard').hidden = false;
   if (res.count != null) $('count').textContent = res.count;
-  const when = new Date(res.ts).toLocaleString({uk:'uk-UA',ru:'ru-RU',en:'en-GB',ur:'ur-PK',hi:'hi-IN'}[lang]||'de-DE', {dateStyle:'medium', timeStyle:'medium'});
+  const when = new Date(res.ts).toLocaleString({en:'en-GB',ur:'ur-PK',hi:'hi-IN'}[lang]||'de-DE', {dateStyle:'medium', timeStyle:'medium'});
   $('receipt').innerHTML = `<b>Appell an den Premierminister von Pakistan: Freilassung von Imaan Mazari-Hazir und Hadi Ali Chattha</b>
   <dl><dt>${t.rId}</dt><dd>${esc(res.id)}</dd><dt>${t.rTime}</dt><dd>${esc(when)}</dd>
   <dt>${t.rName}</dt><dd>${esc(d.first)} ${esc(d.last)}</dd><dt>${t.rCountry}</dt><dd>${esc([d.city,d.country].filter(Boolean).join(', '))}</dd>
   <dt>${t.rSig}</dt><dd><img src="${d.signature}" alt=""></dd>
   <dt>${t.rHash}</dt><dd style="font-family:ui-monospace,Consolas,monospace;font-weight:400;font-size:12px">${esc(res.hash)}</dd></dl>
-  <div class="small">${esc(P.ORGANIZER)} · ${esc(P.CONTACT_EMAIL)} · Einwilligung ${esc(P.CONSENT_VERSION)}</div>`;
+  <div class="small">${esc(P.ORGANIZER)} · ${esc(P.CONTACT_EMAIL)} · Einwilligung ${esc(P.CONSENT_VERSION)}</div><p class="small">${esc(t.rWd)}</p>`;
   $('doneCard').scrollIntoView({behavior:'smooth', block:'start'});
 }
 $('printBtn').onclick = () => window.print();
+$('wdBtn').onclick = async () => {
+  const t = T[lang], msg = $('wdMsg'), id = $('wdId').value.trim().toUpperCase(), last = $('wdLast').value.trim();
+  msg.style.color=''; msg.textContent='';
+  if (!/^IH-[A-Z0-9]{4,8}$/.test(id) || !last){ msg.textContent = t.wdMissing; return; }
+  try {
+    let res;
+    if (P.API_URL){
+      const r = await fetch(P.API_URL, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({action:'withdraw', id, last}) });
+      res = await r.json();
+    } else {
+      const l = localStore(), x = l.find(x => x.id===id && x.last.toLowerCase()===last.toLowerCase());
+      if (x){ x.withdrawn = true; localStorage.setItem('ih_test_signatures', JSON.stringify(l)); res={ok:true}; } else res={ok:false,error:'notfound'};
+    }
+    if (res.ok){ msg.style.color='var(--ok)'; msg.textContent = t.wdOk; loadCount(); }
+    else msg.textContent = res.error==='sent' ? t.wdSent : t.wdNotFound;
+  } catch(e){ msg.textContent = t.eNet; }
+};
 $('shareBtn').onclick = async () => {
   const t = T[lang], url = location.origin + location.pathname;
   if (navigator.share){ try { await navigator.share({title:t.title, text:t.shareText, url}); } catch(e){} }

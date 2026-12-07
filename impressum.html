@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Impressum – Freiheit für Imaan und Hadi</title>
+<link rel="stylesheet" href="style.css?v=4">
+<script src="config.js?v=2"></script>
+<style>.doc p{font-size:15px}.miss{background:#fff4cf;padding:0 4px;border-radius:4px}</style>
+</head>
+<body>
+<main class="wrap doc">
+<p style="margin-top:20px"><a href="index.html">← Zur Unterschriftenliste</a></p>
+<h1 style="font-size:32px">Impressum</h1>
+<p><b>Angaben gemäß § 5 DDG</b><br>
+<span class="org"></span><br><span class="addr"></span></p>
+<p><b>Vertreten durch den Vorstand:</b> <span class="cn"></span></p>
+<p><b>Registereintrag:</b> <span class="reg"></span></p>
+<p><b>Kontakt:</b> E-Mail <a class="mail"></a></p>
+<p><b>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV:</b> <span class="cn"></span>, Anschrift wie oben</p>
+<p class="small">Diese Seite ist eine unabhängige Unterschriftensammlung und keine Seite von Amnesty International. Für Inhalte externer Links sind deren Betreiber verantwortlich.</p>
+<p class="small">Technische Umsetzung: D-Bridge e.V.</p>
+</main>
+<script>
+const P = window.PETITION, q = s => document.querySelectorAll(s);
+q('.org').forEach(e => e.textContent = P.ORGANIZER);
+q('.cn').forEach(e => e.textContent = P.CONTACT_NAME);
+q('.reg').forEach(e => e.textContent = P.REGISTER);
+q('.addr').forEach(e => { if (P.ADDRESS) e.textContent = P.ADDRESS; else { e.textContent = 'Postanschrift wird ergänzt'; e.className = 'addr miss'; } });
+q('.mail').forEach(e => { e.textContent = P.CONTACT_EMAIL; e.href = 'mailto:' + P.CONTACT_EMAIL; });
+</script>
+</body>
+</html>

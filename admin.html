@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Sammler – Listen drucken</title>
-<script src="config.js?v=1"></script>
+<script src="config.js?v=2"></script>
 <style>
 :root{--ink:#16202a;--ink2:#56626d;--line:#ddd6c9;--accent:#b8462e;--paper:#f7f4ee}
 *{box-sizing:border-box}
@@ -111,7 +111,7 @@ $('load').onclick = async () => {
   const key = $('key').value.trim(); sessionStorage.setItem('ih_key', key);
   $('src').textContent = 'lädt …';
   try {
-    const r = await fetch(P.API_URL + '?action=list&key=' + encodeURIComponent(key));
+    const r = await fetch(P.API_URL, { method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify({action:'list', key}) });
     const j = await r.json();
     if (!j.ok){ $('err').textContent = j.error==='key' ? 'Falscher Schlüssel.' : 'Fehler: '+j.error; $('src').textContent=''; return; }
     DATA = j.items; CONSENT = j.consentVersion || CONSENT;
@@ -152,7 +152,7 @@ function sheetHtml(chunk, idx, total, startNo){
     <table class="sig"><colgroup><col style="width:7mm"><col style="width:${showId?'52mm':'60mm'}"><col style="width:${showId?'34mm':'40mm'}"><col>${showId?'<col style="width:22mm">':''}</colgroup>
       <thead><tr><th>No.</th><th>Name</th><th>Country / Land</th><th>Signature / Unterschrift</th>${showId?'<th>ID / Date</th>':''}</tr></thead>
       <tbody>${rows.join('')}</tbody></table>
-    <div class="sh-foot"><span>Signatures given electronically with explicit consent (EU GDPR Art. 9, 49) and printed for delivery. Each entry can be verified by its ID in the attached audit log.</span><span>${esc(P.ORGANIZER)} · ${new Date().toLocaleDateString('de-DE')}</span></div>
+    <div class="sh-foot"><span>Signatures given electronically by the signatories with their explicit consent (EU GDPR Art. 9(2)(a), 49(1)(a)) and printed for delivery. Each entry can be verified by its ID in the attached audit log.</span><span>${esc(P.ORGANIZER)} · ${new Date().toLocaleDateString('de-DE')}</span></div>
   </section>`;
 }
 
